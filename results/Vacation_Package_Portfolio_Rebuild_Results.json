@@ -1,0 +1,629 @@
+{
+  "analysis_title": "Vacation Package Purchase Analysis \u2014 portfolio rebuild",
+  "created_utc": "2026-09-25T19:48:52.789746+00:00",
+  "dataset": {
+    "filename": "ourdata.csv",
+    "sha256": "590370797fc64ec7c5762e3d311d14462fe6296fe7e0b571e77656efdad29a13",
+    "rows": 4888,
+    "columns": 36,
+    "target": "ProdTaken_X",
+    "target_counts_all_rows": {
+      "0": 3968,
+      "1": 920
+    },
+    "raw_customer_level_data_exported": false
+  },
+  "configuration": {
+    "random_seed": 687,
+    "test_size": 0.2,
+    "cv": "5-fold StratifiedKFold(shuffle=True, random_state=687)",
+    "cv_scoring": "balanced_accuracy",
+    "classification_rules": "Probability cutoff 0.5 for Logistic Regression, Decision Tree, and Random Forest; RBF SVM predicts using decision-function score 0.",
+    "split": "one customer-level stratified split reused across both feature sets and all models"
+  },
+  "split": {
+    "train_rows": 3910,
+    "test_rows": 978,
+    "train_class_counts": {
+      "0": 3174,
+      "1": 736
+    },
+    "test_class_counts": {
+      "0": 794,
+      "1": 184
+    },
+    "train_test_customer_id_overlap": 0
+  },
+  "exploratory_checks": {
+    "rows": 4888,
+    "columns": 36,
+    "target_counts": {
+      "0": 3968,
+      "1": 920
+    },
+    "target_proportions": {
+      "0": 0.8117839607201309,
+      "1": 0.18821603927986907
+    },
+    "missing_counts_nonzero_only": {
+      "Age_X": 226,
+      "DurationOfPitch_X": 251,
+      "NumberOfFollowups_X": 45
+    },
+    "duplicate_full_rows": 0,
+    "unique_customer_ids": 4888,
+    "designation_product_exact_equalities_checked": [
+      {
+        "columns": [
+          "DesignationExecutive_X",
+          "ProductPitchedBasic_X"
+        ],
+        "exactly_equal_for_all_rows": true
+      },
+      {
+        "columns": [
+          "DesignationVP_X",
+          "ProductPitchedKing_X"
+        ],
+        "exactly_equal_for_all_rows": true
+      },
+      {
+        "columns": [
+          "DesignationManager_X",
+          "ProductPitchedDeluxe_X"
+        ],
+        "exactly_equal_for_all_rows": true
+      },
+      {
+        "columns": [
+          "DesignationAVP_X",
+          "ProductPitchedSuperDeluxe_X"
+        ],
+        "exactly_equal_for_all_rows": true
+      }
+    ]
+  },
+  "feature_sets": {
+    "Model A \u2014 Conservative Pre-Pitch": [
+      "CityTier_X",
+      "NumberOfTrips_X",
+      "OwnCar_X",
+      "PreferredPropertyStar_X"
+    ],
+    "Model B \u2014 Expanded Pre-Pitch": [
+      "CityTier_X",
+      "NumberOfTrips_X",
+      "OwnCar_X",
+      "PreferredPropertyStar_X",
+      "Age_X",
+      "MonthlyIncome_X"
+    ]
+  },
+  "model_b_missingness_and_preprocessing": {
+    "Age_X_missing_rows": 226,
+    "MonthlyIncome_X_missing_rows": 0,
+    "method": "Median imputation for both numeric fields inside the training-fold preprocessing pipeline; final holdout transformed using values learned from training rows only."
+  },
+  "excluded_variables_and_reasons": {
+    "CustomerID": "Identifier, not a customer attribute suitable for prediction; held only for split-disjointness checks.",
+    "ProductPitched_*": "Product pitch is selected/known at or during the sales interaction and is outside the assumed pre-first-pitch information boundary.",
+    "DurationOfPitch_X": "Interaction-duration information arises during/after a pitch.",
+    "NumberOfFollowups_X": "Follow-up count is observed after initial contact/pitch activity.",
+    "PitchSatisfactionScore_X": "Satisfaction with a pitch is observed during/after the pitch.",
+    "Designation_*": "Excluded as requested; includes exact row-wise duplicates of several ProductPitched indicators, and designation timing is not established as pre-pitch.",
+    "Passport_X": "Potentially sensitive/proxy-like, and its availability at the pre-pitch prediction point is unverified.",
+    "TypeofContact_*": "Contact type may only be known once contact begins; its timing is not established as pre-pitch.",
+    "NumberOfPersonVisiting_X": "May be collected during qualification/booking; pre-pitch availability is not established.",
+    "NumberOfChildrenVisiting_X": "May be collected during qualification/booking; pre-pitch availability is not established."
+  },
+  "model_results": [
+    {
+      "feature_set": "Model A \u2014 Conservative Pre-Pitch",
+      "model": "Logistic Regression",
+      "accuracy": 0.5644171779141104,
+      "recall_sensitivity": 0.592391304347826,
+      "specificity": 0.5579345088161209,
+      "precision": 0.23695652173913043,
+      "f1": 0.3385093167701863,
+      "balanced_accuracy": 0.5751629065819734,
+      "roc_auc": 0.5640571952688644,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 443,
+        "FP": 351,
+        "FN": 75,
+        "TP": 109
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.5715425358211355,
+      "selected_parameters_training_cv_only": {
+        "model__C": 1.0
+      }
+    },
+    {
+      "feature_set": "Model A \u2014 Conservative Pre-Pitch",
+      "model": "Decision Tree",
+      "accuracy": 0.558282208588957,
+      "recall_sensitivity": 0.5869565217391305,
+      "specificity": 0.5516372795969773,
+      "precision": 0.23275862068965517,
+      "f1": 0.3333333333333333,
+      "balanced_accuracy": 0.5692969006680539,
+      "roc_auc": 0.5670209998904829,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 438,
+        "FP": 356,
+        "FN": 76,
+        "TP": 108
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.5701930421325375,
+      "selected_parameters_training_cv_only": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 10
+      }
+    },
+    {
+      "feature_set": "Model A \u2014 Conservative Pre-Pitch",
+      "model": "Random Forest",
+      "accuracy": 0.6094069529652352,
+      "recall_sensitivity": 0.44565217391304346,
+      "specificity": 0.6473551637279596,
+      "precision": 0.2265193370165746,
+      "f1": 0.30036630036630035,
+      "balanced_accuracy": 0.5465036688205016,
+      "roc_auc": 0.5773224455152777,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 514,
+        "FP": 280,
+        "FN": 102,
+        "TP": 82
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.5665940653317388,
+      "selected_parameters_training_cv_only": {
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 10
+      }
+    },
+    {
+      "feature_set": "Model A \u2014 Conservative Pre-Pitch",
+      "model": "RBF SVM",
+      "accuracy": 0.5674846625766872,
+      "recall_sensitivity": 0.5815217391304348,
+      "specificity": 0.5642317380352645,
+      "precision": 0.23620309050772628,
+      "f1": 0.3359497645211931,
+      "balanced_accuracy": 0.5728767385828497,
+      "roc_auc": 0.5850570857518345,
+      "roc_auc_score_method": "decision function",
+      "confusion_matrix_labels_0_1": {
+        "TN": 448,
+        "FP": 346,
+        "FN": 77,
+        "TP": 107
+      },
+      "classification_cutoff": 0.0,
+      "classification_cutoff_type": "decision-function score",
+      "cv_best_balanced_accuracy_training_only": 0.5749698845315796,
+      "selected_parameters_training_cv_only": {
+        "model__C": 1.0,
+        "model__gamma": 0.1
+      }
+    },
+    {
+      "feature_set": "Model B \u2014 Expanded Pre-Pitch",
+      "model": "Logistic Regression",
+      "accuracy": 0.6278118609406953,
+      "recall_sensitivity": 0.5543478260869565,
+      "specificity": 0.6448362720403022,
+      "precision": 0.265625,
+      "f1": 0.3591549295774648,
+      "balanced_accuracy": 0.5995920490636294,
+      "roc_auc": 0.627621563903187,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 512,
+        "FP": 282,
+        "FN": 82,
+        "TP": 102
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.6104515661578501,
+      "selected_parameters_training_cv_only": {
+        "model__C": 0.1
+      }
+    },
+    {
+      "feature_set": "Model B \u2014 Expanded Pre-Pitch",
+      "model": "Decision Tree",
+      "accuracy": 0.679959100204499,
+      "recall_sensitivity": 0.5543478260869565,
+      "specificity": 0.7090680100755667,
+      "precision": 0.3063063063063063,
+      "f1": 0.3945841392649903,
+      "balanced_accuracy": 0.6317079180812617,
+      "roc_auc": 0.6903645548132735,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 563,
+        "FP": 231,
+        "FN": 82,
+        "TP": 102
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.6343846842065342,
+      "selected_parameters_training_cv_only": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 10
+      }
+    },
+    {
+      "feature_set": "Model B \u2014 Expanded Pre-Pitch",
+      "model": "Random Forest",
+      "accuracy": 0.83640081799591,
+      "recall_sensitivity": 0.45108695652173914,
+      "specificity": 0.9256926952141058,
+      "precision": 0.5845070422535211,
+      "f1": 0.50920245398773,
+      "balanced_accuracy": 0.6883898258679224,
+      "roc_auc": 0.787119428321104,
+      "roc_auc_score_method": "positive-class probability",
+      "confusion_matrix_labels_0_1": {
+        "TN": 735,
+        "FP": 59,
+        "FN": 101,
+        "TP": 83
+      },
+      "classification_cutoff": 0.5,
+      "classification_cutoff_type": "positive-class probability",
+      "cv_best_balanced_accuracy_training_only": 0.6693159712583763,
+      "selected_parameters_training_cv_only": {
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 2
+      }
+    },
+    {
+      "feature_set": "Model B \u2014 Expanded Pre-Pitch",
+      "model": "RBF SVM",
+      "accuracy": 0.6820040899795501,
+      "recall_sensitivity": 0.5978260869565217,
+      "specificity": 0.7015113350125944,
+      "precision": 0.3170028818443804,
+      "f1": 0.4143126177024482,
+      "balanced_accuracy": 0.649668710984558,
+      "roc_auc": 0.7047694666520643,
+      "roc_auc_score_method": "decision function",
+      "confusion_matrix_labels_0_1": {
+        "TN": 557,
+        "FP": 237,
+        "FN": 74,
+        "TP": 110
+      },
+      "classification_cutoff": 0.0,
+      "classification_cutoff_type": "decision-function score",
+      "cv_best_balanced_accuracy_training_only": 0.6410085569489677,
+      "selected_parameters_training_cv_only": {
+        "model__C": 1.0,
+        "model__gamma": "scale"
+      }
+    }
+  ],
+  "majority_class_baseline": {
+    "source": "test set labels only",
+    "majority_class": 0,
+    "test_rows": 978,
+    "test_class_counts": {
+      "0": 794,
+      "1": 184
+    },
+    "accuracy": 0.8118609406952966,
+    "confusion_matrix_labels_0_1": {
+      "TN": 794,
+      "FP": 0,
+      "FN": 184,
+      "TP": 0
+    }
+  },
+  "train_fitted_feature_interpretation": {
+    "Model A \u2014 Conservative Pre-Pitch": {
+      "Logistic Regression": {
+        "method": "absolute logistic-regression coefficient; train-fitted representation",
+        "top_features": [
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.3819282484670407
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.2682067358084649
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.24336224366995848
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_3",
+            "value": 0.22920414519218926
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_2",
+            "value": 0.14066914403989272
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.11649583750678513
+          },
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.11419065523476804
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_4",
+            "value": 0.03689945137346466
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_1",
+            "value": 0.014829284083170045
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "Decision Tree": {
+        "method": "tree impurity importance; train-fitted model, descriptive only",
+        "top_features": [
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.35260198368693546
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_3",
+            "value": 0.27798586800192293
+          },
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.22615737858348464
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.10515717852885113
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_4",
+            "value": 0.038097591198805805
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.0
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_1",
+            "value": 0.0
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.0
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_2",
+            "value": 0.0
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "Random Forest": {
+        "method": "tree impurity importance; train-fitted model, descriptive only",
+        "top_features": [
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.5342193415695028
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.09989884983968014
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.08878777544361136
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_3",
+            "value": 0.07159315530315898
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.06540438588204782
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_4",
+            "value": 0.040227825494076504
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_1",
+            "value": 0.03650673869606274
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.03500811106476979
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_2",
+            "value": 0.028353816707089804
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "RBF SVM": {
+        "method": "No simple coefficient/feature-importance interpretation for the RBF SVM.",
+        "top_features": []
+      }
+    },
+    "Model B \u2014 Expanded Pre-Pitch": {
+      "Logistic Regression": {
+        "method": "absolute logistic-regression coefficient; train-fitted representation",
+        "top_features": [
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.3474797751811044
+          },
+          {
+            "transformed_feature": "numeric__Age_X",
+            "value": 0.31384982763275093
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.28117227384230054
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.23665807234979253
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_3",
+            "value": 0.2331727105815993
+          },
+          {
+            "transformed_feature": "numeric__MonthlyIncome_X",
+            "value": 0.17819433516019498
+          },
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.16209832961216927
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_2",
+            "value": 0.10841403006645607
+          },
+          {
+            "transformed_feature": "numeric__missingindicator_Age_X",
+            "value": 0.09880553849051703
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.06147363290949129
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "Decision Tree": {
+        "method": "tree impurity importance; train-fitted model, descriptive only",
+        "top_features": [
+          {
+            "transformed_feature": "numeric__MonthlyIncome_X",
+            "value": 0.46133013939070194
+          },
+          {
+            "transformed_feature": "numeric__Age_X",
+            "value": 0.25324343739872446
+          },
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.13678882606139792
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.03720242102456582
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.03486607268331644
+          },
+          {
+            "transformed_feature": "numeric__missingindicator_Age_X",
+            "value": 0.014946343681034016
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_1",
+            "value": 0.014255925121101581
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_4",
+            "value": 0.01301660397871819
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.012972537634890077
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.012956963360967322
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "Random Forest": {
+        "method": "tree impurity importance; train-fitted model, descriptive only",
+        "top_features": [
+          {
+            "transformed_feature": "numeric__MonthlyIncome_X",
+            "value": 0.40620021118380845
+          },
+          {
+            "transformed_feature": "numeric__Age_X",
+            "value": 0.31558813931738805
+          },
+          {
+            "transformed_feature": "numeric__NumberOfTrips_X",
+            "value": 0.13914454880230467
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_5",
+            "value": 0.022694953100636808
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_1",
+            "value": 0.018507971274876286
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_3",
+            "value": 0.018267704281758487
+          },
+          {
+            "transformed_feature": "categorical__CityTier_X_3",
+            "value": 0.017303002355397435
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_0",
+            "value": 0.015537088304162495
+          },
+          {
+            "transformed_feature": "categorical__OwnCar_X_1",
+            "value": 0.014161131701342665
+          },
+          {
+            "transformed_feature": "categorical__PreferredPropertyStar_X_4",
+            "value": 0.013535175163807832
+          }
+        ],
+        "caveat": "Associational model summaries, not causal effects or operational targeting recommendations."
+      },
+      "RBF SVM": {
+        "method": "No simple coefficient/feature-importance interpretation for the RBF SVM.",
+        "top_features": []
+      }
+    }
+  },
+  "limitations": [
+    "Prediction immediately before the first sales pitch is an analytical assumption; the supplied data has no timestamps or data-dictionary documentation to prove feature timing.",
+    "The local CSV source lineage is not independently verified against cited external datasets.",
+    "Age and MonthlyIncome are included only in the expanded sensitivity feature set; both may be sensitive or proxy variables. Do not use Model B to make operational targeting recommendations.",
+    "Fairness is not established by these aggregate predictive metrics. No protected-group definitions, fairness evaluation, or deployment context are provided; descriptive subgroup review would be needed before any consequential use.",
+    "A single stratified holdout and cross-validation do not establish causality, business ROI, deployment performance, or future generalization.",
+    "Model B imputes Age_X and MonthlyIncome_X within the training-fold pipeline using the median; the held-out rows are transformed using imputation values learned without those rows.",
+    "Model class weights and model-specific default classification cutoffs are fixed analysis choices; no operational threshold optimization is performed."
+  ],
+  "execution_environment": {
+    "python": "3.14.4",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pandas": "3.0.3",
+    "numpy": "2.4.4",
+    "scikit_learn": "1.8.0"
+  }
+}
