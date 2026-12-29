@@ -1,5 +1,17 @@
 # Vacation Package Purchase Prediction — Reproducible ML Analysis
 
+## Quick tour for reviewers
+
+This reproducible ML portfolio project compares four classifiers and two feature sets for vacation package purchases, using a 3,910-customer training set and a 978-customer holdout. Its key value is the evaluation design: train-only preprocessing, stratified cross-validation, explicit feature-timing assumptions and multiple metrics for an imbalanced outcome.
+
+**Illustrative holdout results:** the expanded-feature Random Forest achieved 83.64% accuracy, 0.7871 ROC AUC and 0.4511 positive-class recall. The no-purchase baseline achieved 81.19% accuracy and zero positive recall. The expanded feature set includes age and income; it is an analytical comparison, not a recommendation for operational targeting.
+
+- [Python analysis pipeline](src/Vacation_Package_Portfolio_Rebuild.py)
+- [Saved aggregate metrics](results/Vacation_Package_Portfolio_Rebuild_Results.json)
+- [Methodology and limitations](docs/methodology-and-limitations.md)
+
+The data itself is excluded and future performance is not guaranteed.
+
 ## Overview
 
 This project examines whether customer attributes in the supplied local project dataset are associated with vacation-package purchase behavior. The prediction target is `ProdTaken_X`: `1` means a package was purchased and `0` means no purchase was recorded. The dataset contains 4,888 observations.
